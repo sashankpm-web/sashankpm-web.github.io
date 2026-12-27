@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIBOR→SOFR Regulatory Transition — Sashank Vemuri</title>
-<meta name="description" content="Owning the benchmark-rate migration backlog for a global bank&#x27;s commercial lending business across 3 geographies — with zero disruptions to a live loan book.">
+<meta name="description" content="Helping take 100+ commercial lending clients from a legal question to a correctly set rate in LoanIQ, across the UK and North America, with zero disruptions.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sashank Vemuri — Product">
 <meta property="og:title" content="LIBOR→SOFR Regulatory Transition — Sashank Vemuri">
-<meta property="og:description" content="Owning the benchmark-rate migration backlog for a global bank&#x27;s commercial lending business across 3 geographies — with zero disruptions to a live loan book.">
+<meta property="og:description" content="Helping take 100+ commercial lending clients from a legal question to a correctly set rate in LoanIQ, across the UK and North America, with zero disruptions.">
 <meta property="og:url" content="https://sashankpm-web.github.io/case-studies/libor-transition.html">
 <meta property="og:image" content="https://sashankpm-web.github.io/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,8 +41,8 @@
 
     <div class="cs-header">
       <p class="eyebrow">Case Study 3 of 4</p>
-      <h1>LIBOR&rarr;SOFR (ARR) Regulatory Transition</h1>
-      <p class="lede">Owning the benchmark-rate migration backlog for a global bank's commercial lending business across 3 geographies — with zero disruptions to a live loan book.</p>
+      <h1>Moving a live loan book off LIBOR, to SOFR and SONIA</h1>
+      <p class="lede">Helping take 100+ commercial lending clients from a legal question to a correctly set rate in LoanIQ, across the UK and North America, with zero disruptions.</p>
       <div class="cs-meta">
         <div><b>Role</b>Product Owner · Cognizant (designation: Senior Consultant)</div>
         <div><b>Client domain</b>Global commercial lending, regulatory change</div>
@@ -60,9 +60,10 @@
     <div class="tldr">
       <p class="eyebrow">TL;DR</p>
       <ul>
-        <li>Every commercial loan referencing LIBOR had to move to an alternate reference rate before a hard regulatory deadline — in three geographies, on a live loan book, mainly in LoanIQ, with lighter work in ACBS.</li>
+        <li>Every commercial loan referencing LIBOR had to move to an alternate reference rate before a hard regulatory deadline — in two geographies, on a live loan book, mainly in LoanIQ, with lighter work in ACBS.</li>
+        <li>My scope: clients with <b>US dollar or sterling loans</b>, from the first questionnaire to their lawyers through to the new rate in LoanIQ. The bank was facility agent on some loans and one of the lenders on others.</li>
         <li>The key call: build the full <b>impact map</b> before touching a release plan, and let deadline pressure shape the sequencing, never shrink the discovery.</li>
-        <li>Result: <b>zero disruptions</b> across all three geographies and <b>20%</b> fewer post-release issues.</li>
+        <li>Result: the team moved <b>100+ clients</b>, <b>more than 90%</b> of them before the deadline, with <b>no missed payments or wrong interest bills</b>.</li>
       </ul>
     </div>
 
@@ -71,14 +72,17 @@
       <p>LIBOR — the benchmark interest rate underpinning trillions of dollars in global lending — was being
       phased out after regulators determined it was vulnerable to manipulation and no longer reliably
       representative of real bank funding costs. Every commercial loan referencing LIBOR needed to move to an
-      Alternate Reference Rate (SOFR in the U.S., with regional equivalents elsewhere) before a hard regulatory
-      deadline.</p>
+      Alternate Reference Rate before a hard regulatory deadline: <b>SOFR</b> for US dollars, <b>SONIA</b> for sterling.</p>
+      <p>The change was bigger than swapping one number for another. LIBOR was fixed at the <b>start</b> of an interest
+      period, so a borrower knew the bill in advance. SOFR and SONIA are published <b>daily</b>, so unless a client chose a
+      forward-looking term rate, the interest is only known near the end. LIBOR also included bank credit risk and the new
+      rates largely don't, so a <b>credit adjustment spread</b> was added to stop value moving between bank and borrower.</p>
       <p>This wasn't a feature launch with room for iteration — it was a live loan book that had to keep
       functioning correctly for every existing customer relationship while the rate mechanism underneath it
       changed. Any workflow, API, or downstream integration still assuming LIBOR after the cutover risked
       miscalculated payments or compliance breaches. The people depending on it: the bank's commercial
-      borrowers, the lending operations teams servicing their loans, and a leadership team answerable to three
-      regulators on three timelines.</p>
+      borrowers, the lending operations teams servicing their loans, and a leadership team answerable to
+      regulators in two markets, on two timelines.</p>
     </section>
 
     <section class="cs-section">
@@ -91,7 +95,20 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">3</span>Workflow, controls &amp; guardrails</h2>
+      <h2><span class="step">3</span>From client's lawyer to LoanIQ</h2>
+      <ul>
+        <li><b>Ask.</b> We sent questionnaires to each client's external counsel: which replacement rate, and on what terms.</li>
+        <li><b>Chase.</b> About 1 in 10 clients didn't reply, so we escalated them to their relationship managers, who contacted them directly.</li>
+        <li><b>Hand over.</b> We passed the answers to the bank's legal team. They made and reviewed the agreement changes; we didn't draft them.</li>
+        <li><b>Specify.</b> The amended terms came back to us and became LoanIQ requirements: SOFR and SONIA pricing options, the credit adjustment spread, conversion at rollover, and 5 notice templates, including rate set, interest and rollover.</li>
+        <li><b>Prove.</b> We calculated daily compounded interest for every loan in a spreadsheet, 60+ loans per release, and compared it with LoanIQ. The checks caught <b>15+ calculation errors before go-live</b>.</li>
+        <li><b>Follow the data.</b> I tracked the change into the ledger, notices, payments and reporting, so nothing downstream still expected LIBOR.</li>
+      </ul>
+      <p>The errors fell into a few types: wrong lookback days, simple interest instead of compounded, credit adjustment spread mistakes, US holidays missing from the calendar, the margin compounded along with the rate, first and last days of a period counted twice, and repayments or drawdowns not reflected from the right date.</p>
+    </section>
+
+    <section class="cs-section">
+      <h2><span class="step">4</span>Workflow, controls &amp; guardrails</h2>
       <p>The bar wasn't "migrate the rate". It was "migrate the rate with zero disruption to a single active
       loan", and the controls were built around that bar:</p>
       <ul>
@@ -103,7 +120,7 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">4</span>Options considered</h2>
+      <h2><span class="step">5</span>Options considered</h2>
       <div class="options">
         <div class="option">
           <span class="verdict">Set aside</span>
@@ -129,13 +146,13 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">5</span>Decision, trade-offs &amp; non-goals</h2>
+      <h2><span class="step">6</span>Decision, trade-offs &amp; non-goals</h2>
       <p><b>Decision criteria.</b> Regulatory deadline first, customer impact second, technical convenience
       last.</p>
       <p><b>Trade-offs accepted.</b></p>
       <ul>
         <li>A longer discovery phase before any release plan, under deadline pressure, in exchange for finding the dependencies nobody knew about.</li>
-        <li>A slower rollout from deeper UAT than a typical release cycle, in exchange for the 20% reduction in post-release issues.</li>
+        <li>A slower rollout from deeper UAT than a typical release cycle, in exchange for catching calculation errors before go-live, not after.</li>
       </ul>
       <p><b>Non-goals.</b></p>
       <ul class="nongoals">
@@ -144,20 +161,22 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">6</span>What I delivered</h2>
+      <h2><span class="step">7</span>What I delivered</h2>
       <ul>
-        <li><b>BRDs and FRDs</b> for the rate-transition changes, mainly in LoanIQ</li>
+        <li><b>BRDs and FRDs</b> for the new SOFR and SONIA pricing options in LoanIQ</li>
+        <li>The <b>interest checks</b>: every loan calculated separately and compared with LoanIQ</li>
+        <li><b>Notice templates</b> for the new rates, created with the team</li>
         <li>The <b>impact map</b> of workflows, APIs, customer journeys and integration dependencies</li>
         <li>The <b>product backlog</b> and user stories for the regulatory platform changes, with backlog refinement</li>
         <li><b>UAT and release-readiness plans</b> across business, compliance, operations and engineering</li>
         <li><b>Tableau dashboards</b> for transition progress, impacted-loan coverage and release readiness</li>
       </ul>
       <figure class="diagram">
-<svg class="dg" viewBox="0 0 760 276" role="img" aria-label="Diagram: LIBOR change mapped to five impact areas, then released across three geographies sequenced by deadline, tracked in Tableau">
+<svg class="dg" viewBox="0 0 760 276" role="img" aria-label="Diagram: LIBOR change mapped to five impact areas, then released across two geographies sequenced by deadline, tracked in Tableau">
 <defs><marker id="lba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs><defs><marker id="lbh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead hl" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="box hl" x="10" y="110" width="140" height="60" rx="8"/>
 <text x="80" y="131.0" text-anchor="middle" dominant-baseline="middle">LIBOR &#8594;</text>
-<text x="80" y="149.0" text-anchor="middle" dominant-baseline="middle">SOFR / ARR</text>
+<text x="80" y="149.0" text-anchor="middle" dominant-baseline="middle">SOFR / SONIA</text>
 <text class="lbl" x="200" y="14">IMPACT MAP · LOANIQ + ACBS</text>
 <rect class="box " x="200" y="24" width="180" height="38" rx="8"/>
 <text x="290" y="43.0" text-anchor="middle" dominant-baseline="middle">Loan products</text>
@@ -180,8 +199,6 @@
 <text x="450" y="48" dominant-baseline="middle">Geography 1 · hardest deadline</text>
 <rect class="box ok" x="520" y="82" width="230" height="36" rx="6"/>
 <text x="530" y="100" dominant-baseline="middle">Geography 2</text>
-<rect class="box ok" x="600" y="134" width="150" height="36" rx="6"/>
-<text x="610" y="152" dominant-baseline="middle">Geography 3</text>
 <path class="edge " d="M440,196 L750,196" marker-end="url(#lba)"/>
 <text class="muted" x="745" y="212" text-anchor="end">time</text>
 <rect class="box " x="440" y="222" width="310" height="44" rx="8"/>
@@ -194,16 +211,18 @@
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">7</span>Outcome &amp; metrics</h2>
+      <h2><span class="step">8</span>Outcome &amp; metrics</h2>
       <ul>
-        <li><b>Zero disruptions</b> across 3 geographies during the LIBOR-to-ARR transition</li>
-        <li><b>20%</b> reduction in post-release issues through rigorous UAT planning</li>
+        <li><b>100+ clients</b> moved off LIBOR by the team</li>
+        <li><b>More than 90%</b> moved before the deadline. The rest, on sterling loans, used temporary synthetic LIBOR and moved at their next rollover</li>
+        <li><b>15+ calculation errors</b> caught before go-live, with every loan checked</li>
+        <li><b>Zero disruptions</b> across the UK and North America: no missed payments and no wrong interest bills</li>
       </ul>
-      <p class="fine">Figures as recorded at the time. Client names and figures are shared at the level already on my public CV; internal system names, screens and roadmaps stay confidential under NDA.</p>
+      <p class="fine">Approximate team figures, rounded down. Client names and figures are shared at the level already on my public CV; internal system names, screens and roadmaps stay confidential under NDA.</p>
     </section>
 
     <section class="cs-section">
-      <h2><span class="step">8</span>Retrospective</h2>
+      <h2><span class="step">9</span>Retrospective</h2>
       <p>The single decision that most reduced risk was building the impact map before touching a release plan.
       On a deadline-driven regulatory programme it's tempting to start migrating the loudest, most obvious
       dependencies first, but the legacy assumptions that only surfaced through root-cause analysis were exactly
